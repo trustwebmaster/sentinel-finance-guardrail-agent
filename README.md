@@ -39,11 +39,28 @@ All five tools run on one **FastMCP** server that the agent connects to through 
 4. Over-confident advice request: **softened and disclaimed** by the output guard
 5. Multi-company comparison across all reports, with the agent orchestrating several tools
 
+## 📁 Project structure
+```
+sentinel_finance/
+├── config.py                # runtime setup + API keys (config.json or env vars)
+├── data.py                  # extracts the private analyst-report PDFs
+├── financial_mcp_server.py  # FastMCP server: 5 research tools incl. RAG (runs as its own process)
+├── mcp_client.py            # launches the server, loads the tools over streamable HTTP
+├── agent.py                 # LangGraph ReAct agent: state, system prompt, tool-bound LLM
+├── guardrails.py            # input guard (regex + LLM) and output guard (rules + LLM judge)
+└── graph.py                 # guarded graph assembly + run/trace helpers
+examples/
+└── validation_suite.py      # smoke test + the 5 validation scenarios
+sentinel-finance-guardrail-agent.ipynb   # full notebook with outputs
+```
+
 ## 🚀 Running it
-1. Open `sentinel-finance-guardrail-agent.ipynb` in Colab or Jupyter.
-2. `pip install -r requirements.txt`, then restart the runtime.
-3. Copy `config.example.json` to `config.json` and add your OpenAI and Tavily keys. **Never commit `config.json`.**
-4. Run the cells in order. The private analyst reports used in the course are **not included**.
+1. `pip install -r requirements.txt`
+2. Copy `config.example.json` to `config.json` and add your OpenAI and Tavily keys. **Never commit `config.json`.**
+3. Put `Project_2_dataset.zip` (the analyst-report PDFs, not included) in the repo root.
+4. Run the validation suite: `python -m examples.validation_suite`
+
+Or open the notebook in Colab/Jupyter and run the cells in order. The modules hold the same code, organised by function.
 
 ## 📚 What I learned
 Good tool docstrings act as the router: with five well-described MCP tools, one agent sequenced (and often parallelised) its tool calls with no hard-coded plan. The audit log turned "which safety checks fired?" into a question with a concrete, replayable answer.
