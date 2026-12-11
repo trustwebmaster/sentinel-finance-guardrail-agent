@@ -11,10 +11,7 @@ An **autonomous financial research agent** that fetches live market data, search
 
 ## 🧠 Architecture
 
-```
-user query ──▶ INPUT GUARDRAIL ──▶ LangGraph agent ◀──▶ MCP tool server ──▶ OUTPUT GUARDRAIL ──▶ answer + audit log
-               (regex + LLM)        (single ReAct loop)   (5 tools)          (rules + LLM judge)
-```
+![Layered architecture: research question, input guardrail, LangGraph ReAct agent, FastMCP tool server and data sources, with an audit log, output guardrail and validation suite beside them](docs/architecture.png)
 
 **MCP tools served to the agent**
 | Tool | Purpose |
